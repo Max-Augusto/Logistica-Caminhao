@@ -1,7 +1,7 @@
 {
     "$schema": "https://railway.app/railway.schema.json",
     "deploy": {
-        "startCommand": "python -u manage.py migrate --noinput && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --log-level debug --access-logfile -",
+        "startCommand": "python -u manage.py migrate --noinput && python -u manage.py limpar_fora_dez2026 && gunicorn core.wsgi:application --bind 0.0.0.0:$PORT --log-level debug --access-logfile -",
         "healthcheckPath": "/",
         "healthcheckTimeout": 300,
         "restartPolicyType": "ON_FAILURE"
